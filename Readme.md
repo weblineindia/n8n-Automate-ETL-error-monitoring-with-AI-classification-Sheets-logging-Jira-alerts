@@ -1,150 +1,173 @@
+
 # Automate ETL Error Monitoring with AI Classification, Sheets Logging & Jira Alerts
 
-This workflow automatically processes ETL error payloads, extracts important details, generates a short preview and log URL, uses AI to classify the error and determine severity, logs the processed information into Google Sheets, and optionally creates Jira tickets for medium, high, or critical issues — helping engineering and DevOps teams monitor data pipeline failures with minimal manual effort. :contentReference[oaicite:1]{index=1}
+This **n8n workflow** automates ETL error monitoring by processing incoming error payloads, extracting key details, generating previews and log URLs, using AI to classify severity and root cause, logging everything to **Google Sheets**, and conditionally creating **Jira tickets** for actionable issues.
+
+It helps engineering and DevOps teams detect, prioritize, and respond to ETL failures with minimal manual effort.
 
 ---
 
 ## ⚡ Quick Start – Implementation Steps
 
-1. Connect your **ETL platform or webhook** to trigger this workflow.
-2. Add your **OpenAI API key**, **Google Sheets credentials**, and **Jira Cloud API credentials** in n8n.
-3. Enable the workflow in n8n.
+1. Connect your **ETL platform or system webhook** to trigger this workflow.
+2. Add credentials in n8n for:
+
+   * **OpenAI**
+   * **Google Sheets**
+   * **Jira Cloud**
+3. Enable the workflow.
 4. Send a sample ETL error JSON payload to test Sheets logging and Jira ticket creation.
-5. Deploy and let the workflow monitor ETL errors automatically. :contentReference[oaicite:2]{index=2}
+5. Deploy and let the workflow monitor ETL errors automatically.
 
 ---
 
 ## 📌 What It Does
 
-This workflow handles ETL error monitoring end‑to‑end by:
+This workflow provides end-to-end ETL error monitoring:
 
-- Extracting key information from incoming ETL error logs.
-- Creating a short preview so engineers can see context quickly.
-- Generating a URL link to open the full log if available.
-- Using AI to **identify root cause, classify severity, and summarize the issue**.
-- Parsing the AI output into structured fields for consistency.
-- Logging the processed ETL error into **Google Sheets** for historical tracking.
-- Creating a **Jira ticket** for issues with medium or higher severity. :contentReference[oaicite:3]{index=3}
+* Extracts key information from incoming ETL error payloads.
+* Creates a short error preview for quick context.
+* Generates a clickable URL to the full log (if available).
+* Uses **AI** to identify:
+
+  * Likely root cause
+  * Error summary
+  * Severity level (Low / Medium / High / Critical)
+* Parses AI output into structured fields.
+* Logs processed error data into **Google Sheets** for historical tracking.
+* Automatically creates **Jira tickets** for Medium, High, or Critical issues.
 
 ---
 
 ## 👥 Who’s It For
 
-This workflow is especially useful for:
+This workflow is ideal for:
 
-- DevOps, SRE, and engineering teams monitoring ETL/data pipelines.
-- ETL developers who want automated error reporting.
-- QA teams validating daily or scheduled jobs.
-- Teams using Jira for issue tracking and workflow management.
-- Anyone needing centralized visibility into ETL failures without manual log inspection. :contentReference[oaicite:4]{index=4}
+* DevOps, SRE, and platform engineering teams
+* ETL and data pipeline developers
+* QA teams monitoring batch or scheduled jobs
+* Teams using Jira for incident and issue tracking
+* Organizations needing centralized ETL failure visibility without manual log reviews
 
 ---
 
 ## 🛠 Requirements
 
-To run this workflow you need:
+To run this workflow, you need:
 
-- An **n8n instance** (cloud or self‑hosted).
-- An **ETL system or tool** capable of sending error payloads to a webhook.
-- **OpenAI API key** (for AI classification).
-- **Google Sheets API credentials**.
-- **Jira Cloud API credentials**.
-- Optional: **Log storage URL** (e.g., S3, Supabase, server logs) if generating a clickable full log link. :contentReference[oaicite:5]{index=5}
+* **n8n instance** (cloud or self-hosted)
+* An **ETL system** capable of sending error payloads via webhook
+* **OpenAI API key** (for AI classification)
+* **Google Sheets API credentials**
+* **Jira Cloud API credentials**
+* Optional: **Log storage URL** (S3, GCS, Supabase, internal logs) to link full error details
 
 ---
 
-## 🔍 How It Works & Setup Details
+## 🔍 How It Works
 
 ### 1. Webhook Trigger
 
-Receive ETL error details from your ETL platform via a webhook. This starts the workflow. :contentReference[oaicite:6]{index=6}
+Receives ETL error payloads from your ETL platform and starts the workflow.
 
 ### 2. Prepare ETL Log
 
-A **function or code node** extracts meaningful fields from the error log and optionally builds a URL to view the full error context. :contentReference[oaicite:7]{index=7}
+A Function / Code node extracts meaningful fields and optionally constructs a URL for the full log.
 
 ### 3. AI Severity Classification
 
-Use the **OpenAI** node to analyze the error, determine potential root cause, and assign a severity level (e.g., Low, Medium, High). :contentReference[oaicite:8]{index=8}
+The OpenAI node analyzes the error to determine:
+
+* Root cause
+* Severity
+* Short summary
+* Suggested action
 
 ### 4. Parse AI Output
 
-The **code or parser node** converts the raw AI output into structured JSON with fields like `severity`, `cause`, `summary`, and `recommended_action`. :contentReference[oaicite:9]{index=9}
+The AI response is converted into structured JSON fields such as:
 
-### 5. Prepare Data
+* `severity`
+* `cause`
+* `summary`
+* `recommended_action`
 
-Combine all relevant fields into a single record ready for logging or alerting. :contentReference[oaicite:10]{index=10}
+### 5. Prepare Final Record
+
+All extracted and AI-generated fields are merged into a single structured object.
 
 ### 6. Log to Google Sheets
 
-Append the structured error record to a Google Sheet for tracking and auditing. :contentReference[oaicite:11]{index=11}
+The workflow appends the record to a Google Sheet for tracking, auditing, and analysis.
 
 ### 7. Create Jira Ticket (Conditional)
 
-If severity is **Medium or higher**, automatically create a Jira issue with details from the error and AI analysis. :contentReference[oaicite:12]{index=12}
+If severity is **Medium or higher**, a Jira issue is automatically created with full context.
 
-### 8. (Optional) Slack Alert or Email
+### 8. Optional Alerts
 
-You can add Slack or Gmail nodes to send real‑time alerts to the team with full error details. :contentReference[oaicite:13]{index=13}
+You can extend the workflow with Slack, Teams, or email notifications.
 
 ---
 
-## 🛠 How To Customize Nodes
+## 🛠 Customization Options
 
 ### ETL Log Extractor
 
-- Add or remove fields depending on your ETL error JSON schema (e.g., job name, environment, timestamp).
-- Adjust how the log preview is built for more useful context. :contentReference[oaicite:14]{index=14}
+* Add or remove fields (job name, pipeline, environment, timestamp).
+* Adjust preview logic for better readability.
 
 ### AI Classification
 
-- Modify the prompt in the OpenAI node to change severity levels or classification logic.
-- Restrict or expand the types of issues that trigger Jira tickets. :contentReference[oaicite:15]{index=15}
+* Tune the OpenAI prompt to adjust severity rules.
+* Add stricter logic for ticket creation thresholds.
 
 ### Google Sheets Logging
 
-- Add extra columns for environment, pipeline name, or unique error IDs.
-- Change the sheet design to support dashboards. :contentReference[oaicite:16]{index=16}
+* Add columns for environment, pipeline ID, or error hash.
+* Structure data for dashboards and reporting.
 
-### Jira Fields
+### Jira Configuration
 
-- Customize issue type, priority, labels, assignees, or default fields.
-- Add additional logic to route tickets based on environment or team. :contentReference[oaicite:17]{index=17}
+* Customize issue type, priority, labels, assignee, or project.
+* Route tickets by environment or team.
 
 ---
 
-## ➕ Add‑Ons (Optional Enhancements)
+## ➕ Optional Enhancements
 
-- Send **Slack or Microsoft Teams alerts** for issues above a certain severity threshold.
-- Store full logs in cloud storage such as **S3, GCS, or Supabase** and include links in logs and tickets.
-- Add **daily/weekly summary reports** via email or Slack.
-- Integrate with monitoring tools like **Datadog** or **Grafana** to visualize error trends.
-- Trigger **automated remediation workflows** for specific error patterns. :contentReference[oaicite:18]{index=18}
+* Send **Slack / Microsoft Teams alerts** for High or Critical issues
+* Store full logs in **S3, GCS, or Supabase** and link them automatically
+* Generate **daily or weekly ETL error reports**
+* Integrate with **Datadog, Grafana, or Prometheus**
+* Trigger **auto-remediation workflows** for known error patterns
 
 ---
 
 ## 📈 Use Case Examples
 
-1. ETL job failures logged to a Google Sheet for audit and trend tracking.
-2. Automatic Jira ticket creation for all Medium and High severity ETL errors.
-3. Summarizing large error logs with AI for quicker understanding.
-4. Centralized monitoring of multiple ETL pipelines across environments.
-5. Reducing manual debugging effort and catching issues early with automation. :contentReference[oaicite:19]{index=19}
+1. Automatically log all ETL failures into Google Sheets
+2. Create Jira issues only for actionable, high-impact failures
+3. Use AI to summarize large, noisy error logs
+4. Monitor multiple ETL pipelines across environments
+5. Reduce MTTR by surfacing critical issues early
 
 ---
 
 ## 🧪 Troubleshooting Guide
 
-| **Issue**                  | **Possible Cause**                     | **Solution**                                            |
-| -------------------------- | -------------------------------------- | ------------------------------------------------------- | --------------------------------------- |
-| Google Sheet not updating  | Wrong Sheet ID or missing access       | Reconnect Sheets credential & update Sheet ID           |
-| Jira ticket creation fails | Invalid Jira project or missing fields | Check Jira project key and required fields              |
-| AI output empty or invalid | Invalid OpenAI API key or model error  | Verify API key, model, and usage quota                  |
-| Severity always “Low”      | Prompt logic too broad                 | Tighten the AI prompt for stronger classification rules |
-| Log preview empty          | Incorrect error field mapping          | Ensure ETL error JSON structure matches expected fields | :contentReference[oaicite:20]{index=20} |
+| Issue                     | Possible Cause                             | Solution                                       |
+| ------------------------- | ------------------------------------------ | ---------------------------------------------- |
+| Google Sheet not updating | Wrong Sheet ID or permissions              | Reconnect Sheets credentials and verify access |
+| Jira ticket not created   | Invalid project or required fields missing | Check Jira project key and field mappings      |
+| AI output empty           | API key or quota issue                     | Verify OpenAI key and usage limits             |
+| Severity always “Low”     | Prompt too generic                         | Tighten severity classification rules          |
+| Log preview empty         | Incorrect JSON mapping                     | Verify ETL error payload structure             |
 
 ---
 
 ## 💬 Need Help?
 
-If you need assistance setting up, customizing, or extending this ETL monitoring workflow — from advanced AI logic to integration with other tools like Slack or Teams — the **WeblineIndia n8n experts** can help tailor this automation to your pipelines and business needs. :contentReference[oaicite:21]{index=21}
+If you need help setting up, customizing, or extending this ETL monitoring workflow — including advanced AI logic, Slack/Teams alerts, or integrations with observability tools — **WeblineIndia’s n8n automation experts** can help tailor this solution to your data pipelines and operational needs.
+
+Happy automating 🚀
