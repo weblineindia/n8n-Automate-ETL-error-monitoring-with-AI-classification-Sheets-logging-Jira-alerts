@@ -168,6 +168,6 @@ You can extend the workflow with Slack, Teams, or email notifications.
 
 ## 💬 Need Help?
 
-If you need help setting up, customizing, or extending this ETL monitoring workflow — including advanced AI logic, Slack/Teams alerts, or integrations with observability tools — **WeblineIndia’s n8n automation experts** can help tailor this solution to your data pipelines and operational needs.
+If you need help setting up, customizing, or extending this ETL monitoring workflow — including advanced AI logic, Slack/Teams alerts, or integrations with observability tools — **WeblineIndia’s [n8n automation experts](https://www.weblineindia.com/hire-n8n-developers/)** can help tailor this solution to your data pipelines and operational needs.
 
 Happy automating 🚀
